@@ -1,0 +1,198 @@
+---
+---
+<div id="safar-tour-popup" class="fixed inset-0 bg-black/40 z-[9999] hidden justify-center items-center p-4 opacity-0 transition-opacity duration-200">
+  <div class="bg-white rounded-none w-full max-w-2xl relative shadow-2xl flex items-stretch max-h-[90vh] md:max-h-[520px] overflow-hidden scale-98 transition-transform duration-200 popup-content border border-slate-900">
+    
+    <button class="tour-popup-close-btn absolute top-4 right-4 bg-transparent border-none text-gray-400 hover:text-slate-900 transition text-2xl z-50 focus:outline-none" aria-label="Close popup">&times;</button>
+    
+    <div class="hidden md:flex w-1/3 bg-slate-50 p-8 flex-col justify-between border-r border-gray-100">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 block mb-1">Safar</span>
+        <div class="w-6 h-[1px] bg-slate-900 my-4"></div>
+      </div>
+      
+      <div class="text-left">
+        <h4 class="text-slate-900 text-xl font-bold font-poppins tracking-tight leading-tight uppercase" id="tour-popup-sidebar-title">
+          Plan Your <br />Holiday
+        </h4>
+        <p class="text-xs text-gray-400 mt-2">Customized Himalayan Itineraries.</p>
+      </div>
+    </div>
+    
+    <div class="w-full md:w-2/3 p-6 md:p-8 overflow-y-auto flex flex-col justify-center perspective-1000">
+      <div class="tour-flip-card relative w-full min-h-[400px] transition-transform duration-500 transform-style-3d">
+        
+        <div class="tour-flip-card-front absolute inset-0 w-full h-full backface-hidden flex flex-col justify-center bg-white">
+          <form action="handle_inquiry" method="POST" class="safar-ajax-form space-y-3.5">
+            <input type="hidden" name="form_source" value="Tour Package Popup Form">
+            
+            <input type="hidden" name="selected_package" id="modal-package-name-input" value="">
+            <input type="hidden" name="package_duration" id="modal-package-duration-input" value="">
+            
+            <div class="text-left mb-1">
+              <h2 class="font-poppins font-bold text-xl text-slate-900 uppercase tracking-tight" id="tour-popup-main-title">Customize Itinerary</h2>
+            </div>
+            
+            <div class="flex flex-col">
+              <label for="tour-modal-name" class="font-poppins font-medium text-[10px] text-slate-500 uppercase tracking-wider mb-1">Full Name</label>
+              <input type="text" id="tour-modal-name" name="name" placeholder="E.g., John Doe" required class="w-full py-2 px-3 border border-slate-200 rounded-none bg-white focus:border-slate-900 outline-none text-sm text-slate-800 transition-colors" />
+            </div>
+
+            <div class="flex flex-col">
+              <label for="tour-modal-phone" class="font-poppins font-medium text-[10px] text-slate-500 uppercase tracking-wider mb-1">Contact Number</label>
+              <input type="tel" id="tour-modal-phone" name="phone" pattern="[0-9]{10}" maxlength="10" minlength="10" placeholder="10-digit mobile number" required class="w-full py-2 px-3 border border-slate-200 rounded-none bg-white focus:border-slate-900 outline-none text-sm text-slate-800 transition-colors" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="flex flex-col">
+                <label for="tour-modal-travelers" class="font-poppins font-medium text-[10px] text-slate-500 uppercase tracking-wider mb-1">Total Travelers</label>
+                <input type="number" id="tour-modal-travelers" name="total_travelers" min="1" placeholder="1" required class="w-full py-2 px-3 border border-slate-200 rounded-none bg-white focus:border-slate-900 outline-none text-sm text-slate-800 transition-colors" />
+              </div>
+              
+              <div class="flex flex-col">
+                <label for="tour-modal-hotel" class="font-poppins font-medium text-[10px] text-slate-500 uppercase tracking-wider mb-1">Hotel Category</label>
+                <div class="relative">
+                  <select id="tour-modal-hotel" name="hotel_class" required class="w-full py-2 pl-3 pr-8 border border-slate-200 rounded-none bg-white focus:border-slate-900 outline-none text-sm text-slate-800 transition-colors appearance-none cursor-pointer">
+                    <option value="Standard">Standard (Budget)</option>
+                    <option value="Deluxe" selected>Deluxe (3 Star)</option>
+                    <option value="Premium">Premium (4 Star)</option>
+                    <option value="Luxury">Luxury (5 Star)</option>
+                  </select>
+                  <div class="absolute inset-y-0 right-2.5 flex items-center pointer-events-none text-gray-400 text-[10px]">
+                    <i class="fas fa-chevron-down"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col">
+              <label for="tour-modal-destination" class="font-poppins font-medium text-[10px] text-slate-500 uppercase tracking-wider mb-1">Main Destination Area</label>
+              <div class="relative">
+                <select id="tour-modal-destination" name="destination" required class="w-full py-2 pl-3 pr-10 border border-slate-200 rounded-none bg-white focus:border-slate-900 outline-none text-sm text-slate-800 transition-colors appearance-none cursor-pointer">
+                  <option value="SIKKIM">Sikkim Tour Tracks</option>
+                  <option value="KALIMPONG">Kalimpong Retreats</option>
+                  <option value="DARJEELING">Darjeeling Holidays</option>
+                  <option value="DARJEELING-KALIMPONG">Darjeeling & Kalimpong Combined</option>
+                  <option value="SIKKIM-DARJEELING">Sikkim & Darjeeling Combined</option>
+                  <option value="SIKKIM-KALIMPONG">Sikkim & Kalimpong Combined</option>
+                </select>
+                <div class="absolute inset-y-0 right-3 flex items-center pointer-events-none text-gray-400 text-[10px]">
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold font-poppins text-xs py-3.5 rounded-none uppercase tracking-widest transition duration-150 active:scale-[0.99] mt-2">
+              Submit Vacation Plan
+            </button>
+          </form>
+        </div>
+
+        <div class="tour-flip-card-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 flex flex-col justify-center items-center text-center p-6 bg-white">
+          <div class="w-8 h-[1px] bg-slate-900 mb-4"></div>
+          <h3 class="font-poppins font-bold text-xl text-slate-900 uppercase tracking-tight mb-2">Plan Received</h3>
+          <p class="text-gray-500 text-xs max-w-xs leading-relaxed">Thank you for sharing your holiday goals. Our destination expert will draft a custom itinerary wireframe and share pricing parameters shortly.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const tourPopup = document.getElementById('safar-tour-popup');
+  const innerTourCard = tourPopup?.querySelector('.tour-flip-card');
+  const closeTourBtn = tourPopup?.querySelector('.tour-popup-close-btn');
+  
+  const destSelect = document.getElementById('tour-modal-destination') as HTMLSelectElement;
+  const pkgHiddenInput = document.getElementById('modal-package-name-input') as HTMLInputElement;
+  const durationHiddenInput = document.getElementById('modal-package-duration-input') as HTMLInputElement;
+  const headingTitle = document.getElementById('tour-popup-main-title');
+
+  const showTourPopup = (pkgTitle: string | undefined, slugContext: string | undefined, pkgDuration: string | undefined) => {
+    if (!tourPopup) return;
+    
+    tourPopup.classList.replace('hidden', 'flex');
+    setTimeout(() => {
+      tourPopup.classList.add('opacity-100');
+      tourPopup.querySelector('.popup-content')?.classList.replace('scale-98', 'scale-100');
+    }, 10);
+
+    // Map extracted variables to hidden input nodes
+    if (pkgTitle && pkgHiddenInput) pkgHiddenInput.value = pkgTitle;
+    if (pkgDuration && durationHiddenInput) durationHiddenInput.value = pkgDuration;
+    if (pkgTitle && headingTitle) headingTitle.innerText = "Plan " + pkgTitle;
+
+    // Smart auto-select tracking based on context route patterns
+    if (slugContext && destSelect) {
+      const cleanSlug = slugContext.toUpperCase();
+      if (cleanSlug.includes('DARJEELING-KALIMPONG')) destSelect.value = "DARJEELING-KALIMPONG";
+      else if (cleanSlug.includes('SIKKIM-DARJEELING')) destSelect.value = "SIKKIM-DARJEELING";
+      else if (cleanSlug.includes('SIKKIM-KALIMPONG')) destSelect.value = "SIKKIM-KALIMPONG";
+      else if (cleanSlug.includes('SIKKIM')) destSelect.value = "SIKKIM";
+      else if (cleanSlug.includes('DARJEELING')) destSelect.value = "DARJEELING";
+      else if (cleanSlug.includes('KALIMPONG')) destSelect.value = "KALIMPONG";
+    }
+  };
+
+  const hideTourPopup = () => {
+    if (!tourPopup) return;
+    tourPopup.classList.remove('opacity-100');
+    tourPopup.querySelector('.popup-content')?.classList.replace('scale-100', 'scale-98');
+    setTimeout(() => {
+      tourPopup.classList.replace('flex', 'hidden');
+      innerTourCard?.classList.remove('[transform:rotateY(180deg)]');
+    }, 200);
+  };
+
+  document.body.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const btn = target.closest('.open-tour-modal-btn') as HTMLElement;
+    if (btn) {
+      e.preventDefault();
+      // Corrected parameters order to cleanly match structural declaration
+      showTourPopup(btn.dataset.packageTitle, btn.dataset.slugContext, btn.dataset.packageDuration);
+    }
+  });
+
+  // FIXED: Replaced 'hidePopup' layout invocation with 'hideTourPopup' definition reference
+  closeTourBtn?.addEventListener('click', hideTourPopup);
+  tourPopup?.addEventListener('click', (e) => { if(e.target === tourPopup) hideTourPopup(); });
+
+  // Native interception form submission handler
+  document.body.addEventListener('submit', async (e) => {
+    const form = e.target as HTMLFormElement;
+    if (form.closest('#safar-tour-popup') && form.classList.contains('safar-ajax-form')) {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+      if (!btn) return;
+      const originalText = btn.innerHTML;
+      btn.innerHTML = 'Processing Itinerary...';
+      btn.disabled = true;
+
+      try {
+        const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        const resData = await response.json();
+        if (resData.success) {
+          innerTourCard?.classList.add('[transform:rotateY(180deg)]');
+          form.reset();
+        } else {
+          alert('Error: ' + resData.message);
+        }
+      } catch (err) {
+        alert('Connectivity failure. Please try again.');
+      } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }
+    }
+  });
+</script>
+
+<style>
+  .perspective-1000 { perspective: 1000px; }
+  .transform-style-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .rotate-y-180 { transform: rotateY(180deg); }
+</style>

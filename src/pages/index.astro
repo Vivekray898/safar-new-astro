@@ -1,11 +1,29 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import Hero from '../components/homepage/Hero.astro';
+import AboutUs from '../components/homepage/AboutUs.astro';
+import TourPackages from '../components/tours/TourPackages.astro';
+import CarRentalCarousel from '../components/rentals/CarRentalCarousel.astro';
+import Testimonials from '../components/homepage/Testimonials.astro';
+import BookingForm from '../components/tours/BookingForm.astro';
+import GlobalPopup from '../components/common/GlobalPopup.astro';
+import PlacesToVisit from '../components/tours/PlacesToVisit.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const seoData = {
+  title: "Safar Tours & Travels - Your Gateway to the Himalayas",
+  description: "Safar Tours & Travels is your premier partner for unforgettable tours and car rentals in North East India. Explore the serene beauty of Sikkim, Darjeeling, Kalimpong, and the Dooars with our custom-made packages and reliable service.",
+  keywords: "Safar Tours, North East India, Sikkim tours, Darjeeling packages, Kalimpong sightseeing, car rental Siliguri, NJP to Gangtok car, Bagdogra airport car, Dooars tours, Himalayan travel, adventure holidays, tour operator North Bengal",
+  canonicalUrl: "https://www.safartours.in"
+};
 ---
 
-<Layout>
-	<Welcome />
+<Layout {...seoData}>
+  <Hero />
+  <BookingForm />
+  <TourPackages />
+  <CarRentalCarousel />
+  <AboutUs />
+  <PlacesToVisit />
+  <Testimonials />
+  <GlobalPopup />
 </Layout>

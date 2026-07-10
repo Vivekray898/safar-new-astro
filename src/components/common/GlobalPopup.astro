@@ -1,0 +1,185 @@
+---
+---
+<div id="safar-global-popup" class="fixed inset-0 bg-black/40 z-[9999] hidden justify-center items-center p-4 opacity-0 transition-opacity duration-200">
+  <div class="bg-white rounded-none w-full max-w-2xl relative shadow-2xl flex items-stretch max-h-[90vh] md:max-h-[500px] overflow-hidden scale-98 transition-transform duration-200 popup-content border border-slate-900">
+    
+    <!-- Close Button -->
+    <button class="popup-close-btn absolute top-4 right-4 bg-transparent border-none text-gray-400 hover:text-slate-900 transition text-2xl z-50 focus:outline-none" aria-label="Close popup">&times;</button>
+    
+    <!-- Left Sidebar: Minimalist Editorial Title Block -->
+    <div class="hidden md:flex w-1/3 bg-slate-50 p-8 flex-col justify-between border-r border-gray-100">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 block mb-1">Safar</span>
+        <div class="w-6 h-[1px] bg-slate-900 my-4"></div>
+      </div>
+      
+      <div class="text-left">
+        <h4 class="text-slate-900 text-xl font-bold font-poppins tracking-tight leading-tight uppercase">
+          Himalayan <br />Expeditions
+        </h4>
+        <p class="text-xs text-gray-400 mt-2">Sikkim. Darjeeling. Kalimpong.</p>
+      </div>
+    </div>
+    
+    <!-- Right Sidebar: Form Canvas Workspace -->
+    <div class="w-full md:w-2/3 p-6 md:p-8 overflow-y-auto flex flex-col justify-center perspective-1000">
+      <div class="flip-card relative w-full min-h-[380px] transition-transform duration-500 transform-style-3d">
+        
+        <!-- FRONT SIDE: RAW FORM LAYOUT -->
+        <div class="flip-card-front absolute inset-0 w-full h-full backface-hidden flex flex-col justify-center bg-white">
+          <form action="handle_inquiry" method="POST" class="safar-ajax-form space-y-4">
+            <input type="hidden" name="form_source" value="Car Rental Popup Form">
+            
+            <div class="text-left mb-2">
+              <h2 class="font-poppins font-bold text-xl text-slate-900 uppercase tracking-tight">Plan Your Route</h2>
+            </div>
+            
+            <!-- Name Group -->
+            <div class="flex flex-col">
+              <label for="modal-name" class="font-poppins font-medium text-[10px] text-slate-500 uppercase tracking-wider mb-1">Full Name</label>
+              <input type="text" id="modal-name" name="name" placeholder="E.g., John Doe" required class="w-full py-2 px-3 border border-slate-200 rounded-none bg-white focus:border-slate-900 outline-none text-sm text-slate-800 transition-colors" />
+            </div>
+
+            <!-- Phone Group -->
+            <div class="flex flex-col">
+              <label for="modal-phone" class="font-poppins font-medium text-[10px] text-slate-500 uppercase tracking-wider mb-1">Contact Number</label>
+              <input type="tel" id="modal-phone" name="phone" pattern="[0-9]{10}" maxlength="10" minlength="10" placeholder="10-digit number" required class="w-full py-2 px-3 border border-slate-200 rounded-none bg-white focus:border-slate-900 outline-none text-sm text-slate-800 transition-colors" />
+            </div>
+
+            <!-- Fleet Selector Row -->
+            <div class="flex flex-col">
+              <label for="modal-car-type" class="font-poppins font-medium text-[10px] text-slate-500 uppercase tracking-wider mb-1">Vehicle Type</label>
+              <div class="relative">
+                <select id="modal-car-type" name="car_type" required class="w-full py-2 pl-3 pr-10 border border-slate-200 rounded-none bg-white focus:border-slate-900 outline-none text-sm text-slate-800 transition-colors appearance-none cursor-pointer">
+                  <option value="" disabled selected class="text-gray-400">Select option...</option>
+                  <option value="SUV">SUV (Innova / Xylo)</option>
+                  <option value="LUXURY SUV">Luxury SUV (Innova Crysta)</option>
+                  <option value="ECONOMY SUV">Economy SUV (Sumo / Bolero)</option>
+                  <option value="HATCHBACK">HATCHBACK (WagonR / Swift)</option>
+                  <option value="SEDAN">SEDAN (Swift Dzire)</option>
+                  <option value="TEMPO TRAVELLER">Tempo Traveller (12/14 Seater)</option>
+                  <option value="BUS">Touring Bus</option>
+                </select>
+                <div class="absolute inset-y-0 right-3 flex items-center pointer-events-none text-gray-400 text-[10px]">
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Destination Selector Row -->
+            <div class="flex flex-col">
+              <label for="modal-destination" class="font-poppins font-medium text-[10px] text-slate-500 uppercase tracking-wider mb-1">Target Destination</label>
+              <div class="relative">
+                <select id="modal-destination" name="destination" required class="w-full py-2 pl-3 pr-10 border border-slate-200 rounded-none bg-white focus:border-slate-900 outline-none text-sm text-slate-800 transition-colors appearance-none cursor-pointer">
+                  <option value="" disabled selected class="text-gray-400">Select region...</option>
+                  <option value="SIKKIM">Sikkim</option>
+                  <option value="KALIMPONG">Kalimpong</option>
+                  <option value="DARJEELING">Darjeeling</option>
+                  <option value="DARJEELING-KALIMPONG">Darjeeling & Kalimpong</option>
+                  <option value="SIKKIM-DARJEELING">Sikkim & Darjeeling</option>
+                  <option value="SIKKIM-KALIMPONG">Sikkim & Kalimpong</option>
+                </select>
+                <div class="absolute inset-y-0 right-3 flex items-center pointer-events-none text-gray-400 text-[10px]">
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Solid Editorial Action Hook -->
+            <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold font-poppins text-xs py-3 rounded-none uppercase tracking-widest transition duration-150 active:scale-[0.99] mt-2">
+              Request Booking Rate
+            </button>
+          </form>
+        </div>
+
+        <!-- BACK SIDE: MINIMAL THANK YOU BOX -->
+        <div class="flip-card-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 flex flex-col justify-center items-center text-center p-6 bg-white">
+          <div class="w-8 h-[1px] bg-slate-900 mb-4"></div>
+          <h3 class="font-poppins font-bold text-xl text-slate-900 uppercase tracking-tight mb-2">Thank You</h3>
+          <p class="text-gray-500 text-xs max-w-xs leading-relaxed">Your routing details have been received. Our team will review the parameters and get back to you shortly.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const popup = document.getElementById('safar-global-popup');
+  const innerCard = popup?.querySelector('.flip-card');
+  const closeBtn = popup?.querySelector('.popup-close-btn');
+  const carSelect = document.getElementById('modal-car-type') as HTMLSelectElement;
+
+  const showPopup = (carType: string | undefined) => {
+    if (!popup) return;
+    popup.classList.replace('hidden', 'flex');
+    setTimeout(() => {
+      popup.classList.add('opacity-100');
+      popup.querySelector('.popup-content')?.classList.replace('scale-98', 'scale-100');
+    }, 10);
+
+    if (carType && carSelect) {
+      const match = Array.from(carSelect.options).find(o => o.value.toUpperCase() === carType.toUpperCase());
+      carSelect.value = match ? match.value : "";
+    }
+  };
+
+  const hidePopup = () => {
+    if (!popup) return;
+    popup.classList.remove('opacity-100');
+    popup.querySelector('.popup-content')?.classList.replace('scale-100', 'scale-98');
+    setTimeout(() => {
+      popup.classList.replace('flex', 'hidden');
+      innerCard?.classList.remove('[transform:rotateY(180deg)]');
+    }, 200);
+  };
+
+  document.body.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const btn = target.closest('.open-modal-btn') as HTMLElement;
+    if (btn) showPopup(btn.dataset.carType);
+  });
+
+  closeBtn?.addEventListener('click', hidePopup);
+  popup?.addEventListener('click', (e) => { if(e.target === popup) hidePopup(); });
+
+  document.body.addEventListener('submit', async (e) => {
+    const form = e.target as HTMLFormElement;
+    if (form.classList.contains('safar-ajax-form')) {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+      if (!btn) return;
+      const originalText = btn.innerHTML;
+      btn.innerHTML = 'Processing...';
+      btn.disabled = true;
+
+      try {
+        const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        const resData = await response.json();
+        if (resData.success) {
+          if (form.closest('.flip-card')) {
+            innerCard?.classList.add('[transform:rotateY(180deg)]');
+          } else {
+            alert('Request sent successfully.');
+          }
+          form.reset();
+        } else {
+          alert('Error: ' + resData.message);
+        }
+      } catch (err) {
+        alert('Connection error.');
+      } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }
+    }
+  });
+</script>
+
+<style>
+  .perspective-1000 { perspective: 1000px; }
+  .transform-style-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .rotate-y-180 { transform: rotateY(180deg); }
+</style>

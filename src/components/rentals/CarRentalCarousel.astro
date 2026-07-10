@@ -1,0 +1,432 @@
+---
+// CarRental.astro
+// Vehicle rental showcase with mobile carousel and desktop grid
+
+interface CarData {
+  title: string;
+  tag: string;
+  tagColor: string;
+  imageSrc: string;
+  features: string[];
+  altText: string;
+  price?: string;
+}
+
+const carDataWithPrice: CarData[] = [
+  { 
+    title: 'SUV Car Rental', 
+    price: '3,499', 
+    tag: 'SUV', 
+    tagColor: 'bg-orange-500', 
+    imageSrc: 'images/inno-xy-1.webp', 
+    features: ['Innova / Xylo or similar', 'Fits Up To: 7 People', 'Best For: Direct Airport/NJP Drops'], 
+    altText: 'Rent a 7 seater SUV like Innova or Xylo for tour.' 
+  },
+  { 
+    title: 'SUV Luxury Car Rental', 
+    price: '4,199', 
+    tag: 'LUXURY SUV', 
+    tagColor: 'bg-emerald-600', 
+    imageSrc: 'images/innova-crysta.webp', 
+    features: ['Premium Innova Crysta', 'Fits Up To: 6 People', 'Best For: Comfortable Premium Drop'], 
+    altText: 'Luxury 6 seater Innova Crysta available for rent.' 
+  },
+  { 
+    title: 'Economy Car Rental', 
+    price: '2,999', 
+    tag: 'ECONOMY SUV', 
+    tagColor: 'bg-blue-500', 
+    imageSrc: 'images/sumo-bolero.webp', 
+    features: ['Sumo / Bolero or similar', 'Fits Up To: 8 People', 'Best For: Low Budget Group Drops'], 
+    altText: 'Affordable 8 seater Sumo or Bolero for group travel.' 
+  },
+  { 
+    title: 'Hatchback Car Rental', 
+    price: '4,499', 
+    tag: 'HATCHBACK', 
+    tagColor: 'bg-amber-500', 
+    imageSrc: 'images/wagon-swift.webp', 
+    features: ['WagonR / Swift or similar', 'Fits Up To: 4 People', 'Best For: Small Families / Solo Drops'], 
+    altText: 'Compact 4 seater hatchback like WagonR or Swift for city tours.' 
+  },
+  { 
+    title: 'Sedan Car Rental', 
+    price: '4,499', 
+    tag: 'SEDAN', 
+    tagColor: 'bg-purple-600', 
+    imageSrc: 'images/Swift-Dzire.avif', 
+    features: ['Swift Dzire or similar', 'Fits Up To: 4 People', 'Best For: Smooth & Comfortable Drops'], 
+    altText: 'Comfortable 4 seater sedan like Swift Dzire for rent.' 
+  },
+  { 
+    title: 'Tempo Traveller Rental', 
+    price: '7,999', 
+    tag: 'TEMPO TRAVELLER', 
+    tagColor: 'bg-indigo-600', 
+    imageSrc: 'images/tempo-traveller.webp', 
+    features: ['Premium Force Traveller', 'Fits Up To: 12-14 People', 'Best For: Large Family Group Drops'], 
+    altText: 'Rent a 12 or 14 seater Tempo Traveller for large groups.' 
+  },
+  { 
+    title: 'Bus Rental', 
+    price: '8,499', 
+    tag: 'BUS', 
+    tagColor: 'bg-teal-600', 
+    imageSrc: 'images/bus.webp', 
+    features: ['Luxury Touring Coach', 'Fits Up To: 26-46 People', 'Best For: Marriage Events / Corporate Groups'], 
+    altText: 'Large bus rental with 26 to 46 seats for big events.' 
+  },
+];
+
+const carDataNoPrice: CarData[] = [
+  { 
+    title: 'SUV Car Rental', 
+    tag: 'SUV', 
+    tagColor: 'bg-orange-500', 
+    imageSrc: 'images/inno-xy-1.webp', 
+    features: ['Innova / Xylo or similar', '7 Seats Available', 'Goes To: All Places (Sikkim, Darjeeling, etc.)'], 
+    altText: 'Rent a 7 seater SUV like Innova or Xylo for tour.' 
+  },
+  { 
+    title: 'SUV Luxury Car Rental', 
+    tag: 'LUXURY SUV', 
+    tagColor: 'bg-emerald-600', 
+    imageSrc: 'images/innova-crysta.webp', 
+    features: ['Premium Innova Crysta', '6 Seats Available', 'Goes To: All Hills & Premium Sightseeing'], 
+    altText: 'Luxury 6 seater Innova Crysta available for rent.' 
+  },
+  { 
+    title: 'Economy Car Rental', 
+    tag: 'ECONOMY SUV', 
+    tagColor: 'bg-blue-500', 
+    imageSrc: 'images/sumo-bolero.webp', 
+    features: ['Sumo / Bolero or similar', '8 Seats Available', 'Note: Allowed everywhere except Gangtok Town'], 
+    altText: 'Affordable 8 seater Sumo or Bolero for group travel.' 
+  },
+  { 
+    title: 'Hatchback Car Rental', 
+    tag: 'HATCHBACK', 
+    tagColor: 'bg-amber-500', 
+    imageSrc: 'images/wagon-swift.webp', 
+    features: ['WagonR / Swift or similar', '4 Seats Available', 'Goes To: Gangtok, Pelling, & Darjeeling local'], 
+    altText: 'Compact 4 seater hatchback like WagonR or Swift for city tours.' 
+  },
+  { 
+    title: 'Sedan Car Rental', 
+    tag: 'SEDAN', 
+    tagColor: 'bg-purple-600', 
+    imageSrc: 'images/Swift-Dzire.avif', 
+    features: ['Swift Dzire or similar', '4 Seats Available', 'Goes To: Local Sightseeing & Outstation Trips'], 
+    altText: 'Comfortable 4 seater sedan like Swift Dzire for rent.' 
+  },
+  { 
+    title: 'Tempo Traveller Rental', 
+    tag: 'TEMPO TRAVELLER', 
+    tagColor: 'bg-indigo-600', 
+    imageSrc: 'images/tempo-traveller.webp', 
+    features: ['Premium Force Traveller', '12-14 Seats Available', 'Goes To: Group Sightseeing & Long Tours'], 
+    altText: 'Rent a 12 or 14 seater Tempo Traveller for large groups.' 
+  },
+  { 
+    title: 'Bus Rental', 
+    tag: 'BUS', 
+    tagColor: 'bg-teal-600', 
+    imageSrc: 'images/bus.webp', 
+    features: ['Luxury Touring Coach', '26-46 Seats Available', 'Goes To: Main Highway Tours & Big Group Packages'], 
+    altText: 'Large bus rental with 26 to 46 seats for big events.' 
+  },
+];
+---
+
+<section class="py-16 md:py-24 bg-slate-50 border-t border-b border-gray-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Header -->
+    <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-10">
+      <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-600 block mb-2">Safar Car Rentals</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold font-poppins text-gray-900 tracking-tight">
+        Choose the Right Car For Your Trip
+      </h2>
+      <p class="mt-3 text-gray-500 text-sm leading-relaxed max-w-lg">
+        Need a quick drop or planning a full vacation? Select your requirement below to see our available cars.
+      </p>
+      
+      <!-- Tabs -->
+      <div class="inline-flex p-1 bg-gray-200/80 backdrop-blur rounded-xl mt-8 w-full max-w-sm border border-gray-200">
+        <button 
+          id="tab-btn-price" 
+          class="flex-1 text-xs font-bold font-poppins py-2.5 px-3 rounded-lg transition-all duration-300 bg-white text-gray-900 shadow-sm focus:outline-none"
+        >
+          One-Way Car Drops
+        </button>
+        <button 
+          id="tab-btn-noprice" 
+          class="flex-1 text-xs font-bold font-poppins py-2.5 px-3 rounded-lg transition-all duration-300 text-gray-500 hover:text-gray-800 focus:outline-none"
+        >
+          Full-Day Sightseeing
+        </button>
+      </div>
+    </div>
+
+    <!-- Car Container with Mobile Carousel -->
+    <div class="relative">
+      
+      <!-- Panel 1: With Price (One-Way Drops) -->
+      <div 
+        id="panel-with-price" 
+        class="carousel-panel overflow-x-auto overflow-y-visible sm:overflow-visible pb-4 -mx-4 px-4 sm:mx-0 sm:px-0"
+      >
+        <div class="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 w-max sm:w-full snap-x snap-mandatory">
+          {carDataWithPrice.map((car) => (
+            <div class="flex-shrink-0 w-[280px] sm:w-full snap-start bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+              <div class="relative aspect-[16/10] bg-gray-100 overflow-hidden">
+                <img 
+                  src={car.imageSrc} 
+                  alt={car.altText} 
+                  class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class={`absolute top-3 left-3 ${car.tagColor} text-white text-[9px] font-bold tracking-wider px-2 py-0.5 rounded-md uppercase`}>
+                  {car.tag}
+                </span>
+              </div>
+              <div class="p-5 flex flex-col flex-grow">
+                <h3 class="font-poppins font-bold text-base text-gray-800 tracking-tight leading-tight">{car.title}</h3>
+                <ul class="text-gray-500 text-xs space-y-2.5 my-4 flex-grow border-t border-gray-50 pt-3">
+                  {car.features.map((f, idx) => (
+                    <li class="flex items-center gap-2">
+                      <i class={`fas ${idx === 0 ? 'fa-car-side' : idx === 1 ? 'fa-users' : 'fa-check-circle text-emerald-500'} text-gray-400 w-3.5 text-center text-xs`}></i>
+                      <span class="truncate text-gray-600">{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div class="flex items-center justify-between mt-auto pt-3 border-t border-gray-100">
+                  <div>
+                    <span class="text-gray-400 text-[9px] font-bold uppercase tracking-wider block">Fixed Price From</span>
+                    <p class="text-lg font-bold text-emerald-600 font-poppins">₹{car.price}</p>
+                  </div>
+                  <button class="open-modal-btn bg-slate-900 hover:bg-emerald-600 text-white text-xs font-bold py-2.5 px-3.5 rounded-xl transition-all duration-300 shadow-sm active:scale-95 uppercase tracking-wider" data-car-type={car.tag}>
+                    Book Drop
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Panel 2: No Price (Sightseeing) -->
+      <div 
+        id="panel-no-price" 
+        class="carousel-panel overflow-x-auto overflow-y-visible sm:overflow-visible pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 hidden"
+      >
+        <div class="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 w-max sm:w-full snap-x snap-mandatory">
+          {carDataNoPrice.map((car) => (
+            <div class="flex-shrink-0 w-[280px] sm:w-full snap-start bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+              <div class="relative aspect-[16/10] bg-gray-100 overflow-hidden">
+                <img 
+                  src={car.imageSrc} 
+                  alt={car.altText} 
+                  class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class={`absolute top-3 left-3 ${car.tagColor} text-white text-[9px] font-bold tracking-wider px-2 py-0.5 rounded-md uppercase`}>
+                  {car.tag}
+                </span>
+              </div>
+              <div class="p-5 flex flex-col flex-grow">
+                <h3 class="font-poppins font-bold text-base text-gray-800 tracking-tight leading-tight">{car.title}</h3>
+                <ul class="text-gray-500 text-xs space-y-2.5 my-4 flex-grow border-t border-gray-50 pt-3">
+                  {car.features.map((f, idx) => (
+                    <li class="flex items-start gap-2">
+                      <i class={`fas ${idx === 0 ? 'fa-car-side' : idx === 1 ? 'fa-users' : 'fa-map-marked-alt text-teal-500'} text-gray-400 w-3.5 text-center text-xs mt-0.5`}></i>
+                      <span class="leading-tight text-gray-600">{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div class="flex items-center justify-between mt-auto pt-3 border-t border-gray-100">
+                  <div>
+                    <span class="text-gray-400 text-[9px] font-bold uppercase tracking-wider block">Custom Route</span>
+                    <p class="text-xs font-bold text-gray-700 font-poppins">Get Best Rate</p>
+                  </div>
+                  <button class="open-modal-btn bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3.5 rounded-xl transition-all duration-300 shadow-sm active:scale-95 uppercase tracking-wider" data-car-type={car.tag}>
+                    Get Quote
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Mobile Scroll Indicators -->
+      <div class="flex justify-center gap-1.5 mt-6 sm:hidden">
+        <div class="scroll-dot w-2 h-2 rounded-full bg-emerald-500 transition-all duration-300"></div>
+        <div class="scroll-dot w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></div>
+        <div class="scroll-dot w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></div>
+        <div class="scroll-dot w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></div>
+        <div class="scroll-dot w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></div>
+        <div class="scroll-dot w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></div>
+        <div class="scroll-dot w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Tab switching logic
+  const btnPrice = document.getElementById('tab-btn-price');
+  const btnNoPrice = document.getElementById('tab-btn-noprice');
+  const panelPrice = document.getElementById('panel-with-price');
+  const panelNoPrice = document.getElementById('panel-no-price');
+
+  const switchPanel = (showPricePanel: boolean) => {
+    if (!btnPrice || !btnNoPrice || !panelPrice || !panelNoPrice) return;
+
+    if (showPricePanel) {
+      // Update tab buttons
+      btnPrice.classList.add('bg-white', 'text-gray-900', 'shadow-sm');
+      btnPrice.classList.remove('text-gray-500', 'hover:text-gray-800');
+      btnNoPrice.classList.remove('bg-white', 'text-gray-900', 'shadow-sm');
+      btnNoPrice.classList.add('text-gray-500', 'hover:text-gray-800');
+
+      // Switch panels
+      panelNoPrice.classList.add('hidden');
+      panelPrice.classList.remove('hidden');
+      
+      // Reset scroll position
+      panelPrice.scrollLeft = 0;
+      
+      // Update dots for new panel
+      updateDots(panelPrice as HTMLElement);
+    } else {
+      // Update tab buttons
+      btnNoPrice.classList.add('bg-white', 'text-gray-900', 'shadow-sm');
+      btnNoPrice.classList.remove('text-gray-500', 'hover:text-gray-800');
+      btnPrice.classList.remove('bg-white', 'text-gray-900', 'shadow-sm');
+      btnPrice.classList.add('text-gray-500', 'hover:text-gray-800');
+
+      // Switch panels
+      panelPrice.classList.add('hidden');
+      panelNoPrice.classList.remove('hidden');
+      
+      // Reset scroll position
+      panelNoPrice.scrollLeft = 0;
+      
+      // Update dots for new panel
+      updateDots(panelNoPrice as HTMLElement);
+    }
+  };
+
+  // Update scroll dots
+  const updateDots = (panel: HTMLElement) => {
+    const dots = document.querySelectorAll('.scroll-dot');
+    if (!panel || dots.length === 0) return;
+
+    const cardWidth = 280 + 20; // card width + gap
+    const totalCards = panel.querySelectorAll('.flex-shrink-0').length;
+    const visibleCards = Math.floor(panel.clientWidth / cardWidth);
+    const totalDots = Math.max(1, totalCards - visibleCards + 1);
+
+    // Show/hide dots based on total
+    dots.forEach((dot, i) => {
+      const dotElement = dot as HTMLElement;
+      if (i < totalDots) {
+        dotElement.style.display = 'block';
+      } else {
+        dotElement.style.display = 'none';
+      }
+    });
+
+    // Update active dot
+    const activeIndex = Math.round(panel.scrollLeft / cardWidth);
+    dots.forEach((dot, i) => {
+      const dotElement = dot as HTMLElement;
+      if (i === activeIndex) {
+        dotElement.classList.add('bg-emerald-500');
+        dotElement.classList.remove('bg-gray-300');
+      } else {
+        dotElement.classList.remove('bg-emerald-500');
+        dotElement.classList.add('bg-gray-300');
+      }
+    });
+  };
+
+  // Scroll event listeners for dot updates
+  const panels = [panelPrice, panelNoPrice];
+  panels.forEach(panel => {
+    if (panel) {
+      panel.addEventListener('scroll', () => {
+        updateDots(panel as HTMLElement);
+      });
+    }
+  });
+
+  // Event listeners for tabs
+  btnPrice?.addEventListener('click', () => switchPanel(true));
+  btnNoPrice?.addEventListener('click', () => switchPanel(false));
+
+  // Initial dot update
+  setTimeout(() => {
+    if (panelPrice) updateDots(panelPrice as HTMLElement);
+  }, 100);
+
+  // Handle window resize
+  let resizeTimeout: any;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+      const activePanel = panelPrice?.classList.contains('hidden') ? panelNoPrice : panelPrice;
+      if (activePanel) updateDots(activePanel as HTMLElement);
+    }, 250);
+  });
+</script>
+
+<style>
+  /* Carousel scroll styling */
+  .carousel-panel {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  
+  .carousel-panel::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Snap scroll for mobile */
+  .snap-x {
+    scroll-snap-type: x mandatory;
+  }
+  
+  .snap-start {
+    scroll-snap-align: start;
+  }
+
+  /* Card width on mobile */
+  @media (max-width: 639px) {
+    .carousel-panel .flex-shrink-0 {
+      width: 280px;
+    }
+  }
+
+  /* Ensure grid on desktop */
+  @media (min-width: 640px) {
+    .carousel-panel .flex {
+      display: grid !important;
+      width: 100% !important;
+    }
+    
+    .carousel-panel .flex-shrink-0 {
+      width: 100% !important;
+      flex-shrink: 0 !important;
+    }
+  }
+
+  /* Scroll dots animation */
+  .scroll-dot {
+    transition: all 0.3s ease;
+  }
+</style>

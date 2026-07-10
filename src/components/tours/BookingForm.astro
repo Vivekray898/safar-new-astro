@@ -1,0 +1,113 @@
+---
+---
+<section id="booking-form-section" class="px-4 relative z-40 -mt-16 md:-mt-20">
+  <form action="handle_inquiry" method="POST" class="safar-ajax-form max-w-6xl mx-auto">
+    <input type="hidden" name="form_source" value="Main Booking Form">
+    
+    <div class="flex flex-col lg:flex-row gap-4 bg-white p-5 md:p-6 rounded-2xl shadow-xl border border-gray-100 items-stretch lg:items-end">
+      
+      <!-- Field 1: Name -->
+      <div class="w-full lg:flex-[1.2] flex flex-col">
+        <label for="name" class="font-poppins font-bold text-xs text-gray-700 tracking-wide uppercase mb-1.5 flex items-center gap-1.5">
+          <i class="fas fa-user text-emerald-600 text-[10px]"></i> Full Name*
+        </label>
+        <div class="relative">
+          <input 
+            type="text" 
+            name="name" 
+            id="name" 
+            placeholder="Enter your name" 
+            required 
+            class="py-3 px-3.5 border border-gray-200 rounded-xl bg-slate-50/50 text-sm font-medium text-gray-800 placeholder-gray-400 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all outline-none w-full" 
+          />
+        </div>
+      </div>
+
+      <!-- Field 2: Phone -->
+      <div class="w-full lg:flex-[1.1] flex flex-col">
+        <label for="phone" class="font-poppins font-bold text-xs text-gray-700 tracking-wide uppercase mb-1.5 flex items-center gap-1.5">
+          <i class="fas fa-phone-alt text-emerald-600 text-[10px]"></i> Phone Number*
+        </label>
+        <div class="relative">
+          <input 
+            type="tel" 
+            name="phone" 
+            pattern="[0-9]{10}" 
+            maxlength="10" 
+            minlength="10" 
+            id="phone" 
+            placeholder="10-digit number" 
+            required 
+            class="py-3 px-3.5 border border-gray-200 rounded-xl bg-slate-50/50 text-sm font-medium text-gray-800 placeholder-gray-400 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all outline-none w-full" 
+          />
+        </div>
+      </div>
+
+      <!-- Field 3: Destination Selector -->
+      <div class="w-full lg:flex-[1.3] flex flex-col">
+        <label for="destination" class="font-poppins font-bold text-xs text-gray-700 tracking-wide uppercase mb-1.5 flex items-center gap-1.5">
+          <i class="fas fa-map-marker-alt text-emerald-600 text-[10px]"></i> Where to?*
+        </label>
+        <div class="relative">
+          <select 
+            name="destination" 
+            id="destination" 
+            required 
+            class="py-3 px-3.5 border border-gray-200 rounded-xl bg-slate-50/50 text-sm font-medium text-gray-800 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all outline-none w-full appearance-none cursor-pointer"
+          >
+            <option value="" disabled selected class="text-gray-400">Choose destination</option>
+            <option value="SIKKIM">Sikkim Tour Package</option>
+            <option value="KALIMPONG">Kalimpong Sightseeing</option>
+            <option value="DARJEELING">Darjeeling Holiday</option>
+            <option value="DARJEELING-KALIMPONG">Darjeeling & Kalimpong Combine</option>
+            <option value="SIKKIM-DARJEELING">Sikkim & Darjeeling Combine</option>
+            <option value="SIKKIM-KALIMPONG">Sikkim & Kalimpong Combine</option>
+          </select>
+          <div class="absolute inset-y-0 right-3.5 flex items-center pointer-events-none text-gray-400 text-xs">
+            <i class="fas fa-chevron-down"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Field 4: Arrival Date -->
+      <div class="w-full lg:flex-[1] flex flex-col">
+        <label for="checkin" class="font-poppins font-bold text-xs text-gray-700 tracking-wide uppercase mb-1.5 flex items-center gap-1.5">
+          <i class="far fa-calendar-alt text-emerald-600 text-[10px]"></i> Arrival Date*
+        </label>
+        <input 
+          type="date" 
+          name="arrival_date" 
+          id="checkin" 
+          required 
+          class="py-3 px-3.5 border border-gray-200 rounded-xl bg-slate-50/50 text-sm font-medium text-gray-800 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all outline-none w-full cursor-pointer" 
+        />
+      </div>
+
+      <!-- Field 5: Departure Date -->
+      <div class="w-full lg:flex-[1] flex flex-col">
+        <label for="checkout" class="font-poppins font-bold text-xs text-gray-700 tracking-wide uppercase mb-1.5 flex items-center gap-1.5">
+          <i class="far fa-calendar-check text-emerald-600 text-[10px]"></i> Departure*
+        </label>
+        <input 
+          type="date" 
+          name="departure_date" 
+          id="checkout" 
+          required 
+          class="py-3 px-3.5 border border-gray-200 rounded-xl bg-slate-50/50 text-sm font-medium text-gray-800 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all outline-none w-full cursor-pointer" 
+        />
+      </div>
+
+      <!-- Action Button Area -->
+      <div class="w-full lg:w-auto pt-2 lg:pt-0">
+        <button 
+          type="submit" 
+          class="w-full lg:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold font-poppins text-xs uppercase tracking-widest rounded-xl py-4 px-7 transition duration-300 shadow-md shadow-emerald-600/10 hover:shadow-emerald-600/20 active:scale-[0.98] whitespace-nowrap h-[46px] flex items-center justify-center gap-2"
+        >
+          <span>Plan My Trip</span>
+          <i class="fas fa-arrow-right text-[10px]"></i>
+        </button>
+      </div>
+      
+    </div>
+  </form>
+</section>

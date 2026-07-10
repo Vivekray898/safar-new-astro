@@ -1,0 +1,134 @@
+---
+const packageData = [
+  { 
+    title: 'Sikkim Tour Packages', 
+    badge: 'Trending', 
+    duration: '5 Days / 4 Nights',
+    imageSrc: 'images/Tsomgo-Lake.webp', 
+    altText: 'Breathtaking views of Kanchenjunga and serene monasteries.', 
+    href: '/guides/sikkim-tour-guide' 
+  },
+  { 
+    title: 'Kalimpong Tour Packages', 
+    badge: 'Nature Special', 
+    duration: '3 Days / 2 Nights',
+    imageSrc: 'images/img-7.webp', 
+    altText: 'Tranquil nurseries and colonial architecture.', 
+    href: '/guides/kalimpong-tour-guide' 
+  },
+  { 
+    title: 'Darjeeling Tour Packages', 
+    badge: 'Best Seller', 
+    duration: '4 Days / 3 Nights',
+    imageSrc: 'images/darjeeling_toy_train1024x1024_11zon.jpeg', 
+    altText: 'Ride the famous Darjeeling Toy Train and visit lush tea gardens.', 
+    href: '/guides/darjeeling-tour-guide' 
+  },
+  { 
+    title: 'Darjeeling & Kalimpong Packages', 
+    badge: 'Hill Special', 
+    duration: '6 Days / 5 Nights',
+    imageSrc: 'images/darjeeling-kalim-2.webp', 
+    altText: 'Combined tour of Darjeeling and Kalimpong.', 
+    href: '/guides/darjeeling-kalimpong-tour-guide' 
+  },
+  { 
+    title: 'Sikkim & Darjeeling Packages', 
+    badge: 'The Grand Tour', 
+    duration: '8 Days / 7 Nights',
+    imageSrc: 'images/dar-sik.webp', 
+    altText: 'The ultimate North East travel experience.', 
+    href: '/guides/sikkim-darjeeling-tour-guide' 
+  },
+  { 
+    title: 'Sikkim & Kalimpong Packages', 
+    badge: 'Himalayan Escape', 
+    duration: '7 Days / 6 Nights',
+    imageSrc: 'images/skk-kalim.webp', 
+    altText: 'Discover the mountains of Sikkim and the peaceful hills of Kalimpong.', 
+    href: '/guides/sikkim-kalimpong-tour-guide' 
+  },
+];
+
+const sharedIncludes = [
+  { text: 'Premium Hotels', icon: 'fa-hotel' },
+  { text: 'Cab Transfers', icon: 'fa-car' },
+  { text: 'Daily Meals', icon: 'fa-utensils' },
+  { text: 'Guided Tours', icon: 'fa-map-marked-alt' }
+];
+---
+
+<section id="custom-packages-section-wrapper" class="py-20 md:py-28 bg-white border-t border-b border-gray-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 block mb-2">Curated Itineraries</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold font-poppins text-gray-900 tracking-tight">
+          Unforgettable Packages
+        </h2>
+      </div>
+      <p class="text-gray-500 max-w-md text-sm md:text-base leading-relaxed">
+        Handcrafted experiences planned to show you the true signature landmarks and hidden gems across Sikkim, Darjeeling, and Kalimpong.
+      </p>
+    </div>
+    
+    <div id="packages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {packageData.map((pkg) => (
+        <div class="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col group h-full">
+          
+          <div class="overflow-hidden aspect-[16/10] relative bg-slate-100">
+            <img 
+              src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" 
+              data-src={pkg.imageSrc} 
+              alt={pkg.altText} 
+              class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 lazy-load-image opacity-0"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/10"></div>
+            
+            <span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-gray-800 text-[10px] font-bold font-poppins tracking-wider px-3 py-1 rounded-lg shadow-sm uppercase">
+              {pkg.badge}
+            </span>
+
+            <span class="absolute bottom-4 left-4 bg-slate-900/80 backdrop-blur text-white text-[11px] font-medium font-poppins px-3 py-1 rounded-md shadow-sm">
+              <i class="far fa-clock mr-1.5 text-amber-400"></i>{pkg.duration}
+            </span>
+          </div>
+
+          <div class="flex flex-col flex-grow p-6 md:p-8">
+            <h3 class="text-gray-900 mb-4 text-xl font-bold font-poppins tracking-tight group-hover:text-emerald-600 transition-colors duration-200">
+              {pkg.title}
+            </h3>
+            
+            <div class="w-full h-[1px] bg-gray-100 mb-4"></div>
+            
+            <p class="font-bold text-[10px] text-gray-400 mb-3.5 uppercase tracking-widest">Package Includes:</p>
+            
+            <div class="grid grid-cols-2 gap-x-4 gap-y-3 text-xs text-gray-600 flex-grow mb-8">
+              {sharedIncludes.map((item) => (
+                <div class="flex items-center space-x-2">
+                  <div class="w-5 h-5 rounded-md bg-emerald-50 text-emerald-600 flex items-center justify-center text-[10px] flex-shrink-0">
+                    <i class={`fas ${item.icon}`}></i>
+                  </div>
+                  <span class="text-gray-500 font-medium truncate">{item.text}</span>
+                </div>
+              ))}
+            </div>
+            
+            <div class="mt-auto">
+              <a 
+                href={pkg.href} 
+                class="flex items-center justify-center gap-2 w-full bg-slate-900 hover:bg-emerald-600 text-white text-xs font-bold py-3.5 px-4 rounded-xl transition-all duration-300 shadow-sm active:scale-[0.99] uppercase tracking-wider group/btn" 
+                aria-label={`View details for weeding package: ${pkg.title}`}
+              >
+                Explore Itinerary
+                <i class="fas fa-arrow-right text-[10px] transition-transform duration-300 group-hover/btn:translate-x-1"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

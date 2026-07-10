@@ -1,0 +1,402 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BookingForm from '../../components/tours/BookingForm.astro';
+import GlobalPopup from '../../components/common/TourPopup.astro';
+
+export async function getStaticPaths() {
+  const guides = [
+    {
+      slug: 'sikkim-tour-guide',
+      title: "Sikkim Tour Packages & Holiday Guide - Safar Tours",
+      description: "Discover majestic mountain scenery, pristine high-altitude lakes, and peaceful monasteries with our custom Sikkim itineraries.",
+      keywords: "Sikkim tour, Gangtok packages, Tsomgo Lake, North Sikkim tour",
+      heroHeading: "Sikkim Packages",
+      heroDesc: "A hidden gem of the Himalayas. Explore high-altitude lakes, majestic passes, and vibrant traditional Buddhist culture.",
+      heroBg: "/images/Tsomgo-Lake.webp",
+      mainHeading: "Discover the Mystique of Sikkim: Travel Guide",
+      introText: "Welcome to Sikkim! Whether you are looking to catch a glimpse of the mighty Mt. Kanchenjunga or experience absolute tranquility in remote monasteries, this stunning Himalayan state offers something truly magical.",
+      distanceText: "Sikkim is a mountainous terrain. Traveling from Siliguri/NJP or Bagdogra Airport to the capital city of Gangtok covers roughly 115 kilometers and takes approximately 4 to 5 hours. Roads wind alongside the gorgeous Teesta River, offering incredible views along the way.",
+      bannerImg: "/images/Tsomgo-Lake.webp",
+      tab1Title: "Gangtok & East",
+      tab1Content: "Tsomgo Lake • Baba Mandir • Nathula Pass • Rumtek Monastery • MG Marg • Do Drul Chorten • Ganesh Tok • Hanuman Tok • Tashi Viewpoint • Enchey Monastery",
+      tab2Title: "North & West",
+      tab2Content: "Lachen • Lachung • Yumthang Valley (Valley of Flowers) • Gurudongmar Lake • Zero Point • Pelling • Skywalk • Pemayangtse Monastery • Rabdentse Ruins • Khecheopalri Lake",
+      subPackages: [
+        { title: 'Sikkim Quick Escape', duration: '2 Nights / 3 Days', img: '/images/Tsomgo-Lake.webp', highlights: ['Gangtok Local Sightseeing', 'MG Marg Walk', 'Tsomgo Lake Day Trip'], bestFor: 'Weekend Getaway' },
+        { title: 'Sikkim Magical Escapes', duration: '3 Nights / 4 Days', img: '/images/Tsomgo-Lake.webp', highlights: ['Gangtok Local', 'Tsomgo Lake & Baba Mandir', 'Rumtek Monastery'], bestFor: 'Short Holiday' },
+        { title: 'Sikkim Grand Explorations', duration: '4 Nights / 5 Days', img: '/images/skk-kalim.webp', highlights: ['Gangtok Highlights', 'Tsomgo Lake Excursion', 'Nathula Pass (Permit based)', 'Pelling Sightseeing'], bestFor: 'Comprehensive Tour' },
+        { title: 'Complete Sikkim Holiday', duration: '5 Nights / 6 Days', img: '/images/dar-sik.webp', highlights: ['Full Gangtok Tour', 'Tsomgo Lake & Nathula', 'Pelling & Skywalk', 'Rumtek Monastery'], bestFor: 'Complete Experience' },
+        { title: 'Sikkim Ultimate Adventure', duration: '6 Nights / 7 Days', img: '/images/Tsomgo-Lake.webp', highlights: ['Gangtok Full Tour', 'North Sikkim (Lachen & Lachung)', 'Yumthang Valley', 'Gurudongmar Lake'], bestFor: 'Adventure Seekers' },
+        { title: 'Sikkim Grand Himalayan', duration: '7 Nights / 8 Days', img: '/images/skk-kalim.webp', highlights: ['Complete Sikkim Circuit', 'North Sikkim Highlights', 'Pelling & West Sikkim', 'All Major Lakes & Passes'], bestFor: 'Ultimate Explorer' }
+      ],
+      bestTime: 'March to June & September to December',
+      idealDuration: '5-7 Days',
+      difficulty: 'Moderate',
+      startingPoint: 'Siliguri / NJP / Bagdogra'
+    },
+    {
+      slug: 'kalimpong-tour-guide',
+      title: "Kalimpong Sightseeing & Holiday Packages - Safar Tours",
+      description: "Relax in the quiet hills of Kalimpong. Book reliable cars and custom itineraries to explore colonial architecture and flower nurseries.",
+      keywords: "Kalimpong sightseeing, flower nurseries, Morgan House, Kalimpong taxi",
+      heroHeading: "Kalimpong Packages",
+      heroDesc: "A tranquil hill station with a rich history, cozy colonial architecture, and a beautifully laid-back charm.",
+      heroBg: "/images/img-7.webp",
+      mainHeading: "Explore Kalimpong: The Peaceful Himalayan Retreat",
+      introText: "If you want to step away from busy crowds and enjoy quiet mountain mist alongside beautiful nurseries, Kalimpong is the ideal mountain escape for your vacation.",
+      distanceText: "Kalimpong is located around 68 kilometers from Siliguri. Driving up from NJP Railway Station or Bagdogra Airport usually takes around 2.5 hours via the national highway running alongside the Teesta River.",
+      bannerImg: "/images/img-7.webp",
+      tab1Title: "Local Sightseeing",
+      tab1Content: "Deolo Hill • Science City • Hanuman Tok • Morgan House • Army Golf Course • Pine View Nursery • Durpin Dara Hill • Zang Dhok Palri Phodang Monastery",
+      tab2Title: "Offbeat Outstations",
+      tab2Content: "Lava Monastery • Lolegaon Canopy Walk • Rishop Viewpoint • Changey Waterfall • Neora Valley National Park Wilderness Trails • Pedong Heritage Tracks",
+      subPackages: [
+        { title: 'Kalimpong Quick Getaway', duration: '2 Nights / 3 Days', img: '/images/img-7.webp', highlights: ['Deolo Hill Viewpoint', 'Morgan House Tour', 'Pine View Nursery'], bestFor: 'Short Break' },
+        { title: 'Kalimpong Weekend Special', duration: '2 Nights / 3 Days', img: '/images/img-7.webp', highlights: ['Full Kalimpong Local', 'Durpin Dara Monastery', 'Local Markets'], bestFor: 'Weekend Escape' },
+        { title: 'Kalimpong & Lava Outing', duration: '3 Nights / 4 Days', img: '/images/img-6.webp', highlights: ['Kalimpong Highlights', 'Lava Monastery Visit', 'Lolegaon Canopy Walk'], bestFor: 'Nature Lovers' },
+        { title: 'Kalimpong Heritage Trail', duration: '4 Nights / 5 Days', img: '/images/img-7.webp', highlights: ['Complete Kalimpong Tour', 'Neora Valley Trails', 'Heritage Walks', 'Flower Nurseries'], bestFor: 'Heritage Enthusiasts' },
+        { title: 'Kalimpong & Rishop Discovery', duration: '5 Nights / 6 Days', img: '/images/img-6.webp', highlights: ['Kalimpong Highlights', 'Lava & Lolegaon', 'Rishop Viewpoint', 'Natural Trails'], bestFor: 'Extended Holiday' },
+        { title: 'Kalimpong Ultimate Nature', duration: '6 Nights / 7 Days', img: '/images/img-7.webp', highlights: ['Full Kalimpong Circuit', 'Neora Valley National Park', 'Offbeat Villages', 'Complete Heritage Tour'], bestFor: 'Nature & Heritage' }
+      ],
+      bestTime: 'October to June',
+      idealDuration: '3-5 Days',
+      difficulty: 'Easy',
+      startingPoint: 'Siliguri / NJP / Bagdogra'
+    },
+    {
+      slug: 'darjeeling-tour-guide',
+      title: "Darjeeling Holiday Packages & Travel Guide - Safar Tours",
+      description: "Experience the timeless charm of the Queen of Hills with Safar Tours. Ride the historic Toy Train and watch breathtaking sunrises.",
+      keywords: "Darjeeling tour, Queen of Hills, Toy Train rides, Tiger Hill sunrise",
+      heroHeading: "Darjeeling Packages",
+      heroDesc: "The legendary Queen of the Hills. Famous for its premium tea estates, historic toy train, and majestic mountain vistas.",
+      heroBg: "/images/darjeeling_toy_train1024x1024_11zon.jpeg",
+      mainHeading: "Experience Darjeeling: The Complete Guide",
+      introText: "Darjeeling continues to capture the hearts of travelers worldwide. Walk through historic markets, view vast green tea gardens, and look out over incredible mountain ranges.",
+      distanceText: "Darjeeling sits roughly 70 kilometers from Siliguri. The drive up via Rohini or Pankhabari road takes roughly 2.5 to 3 hours, bringing you directly into a landscape of green tea hills.",
+      bannerImg: "/images/darjeeling_toy_train1024x1024_11zon.jpeg",
+      tab1Title: "Classic Attractions",
+      tab1Content: "Tiger Hill Sunrise • Ghoom Monastery • Batasia Loop Toy Train Track • Japanese Peace Pagoda • Himalayan Mountaineering Institute (HMI) • Padmaja Naidu Zoo",
+      tab2Title: "Offbeat Excursions",
+      tab2Content: "Rock Garden Trails • Mirik Lake • Bokar Monastery • Gopaldara Tea Estate Walks • Pashupati Market (Nepal Border) • Simana Viewpoint • Lepchajagat Pine Forests",
+      subPackages: [
+        { title: 'Darjeeling Express', duration: '2 Nights / 3 Days', img: '/images/darjeeling_toy_train1024x1024_11zon.jpeg', highlights: ['Tiger Hill Sunrise', 'Ghoom Monastery', 'Batasia Loop'], bestFor: 'Quick Visit' },
+        { title: 'Darjeeling Quick Glimpse', duration: '2 Nights / 3 Days', img: '/images/darjeeling_toy_train1024x1024_11zon.jpeg', highlights: ['Full Darjeeling Local', 'Toy Train Ride', 'Tea Garden Visit'], bestFor: 'First Time Visitors' },
+        { title: 'Darjeeling Heritage Holiday', duration: '3 Nights / 4 Days', img: '/images/images-2-1.webp', highlights: ['Darjeeling Highlights', 'Japanese Peace Pagoda', 'HMI & Zoo', 'Local Markets'], bestFor: 'Heritage Lovers' },
+        { title: 'Darjeeling & Mirik Extended', duration: '4 Nights / 5 Days', img: '/images/img-5.webp', highlights: ['Full Darjeeling Tour', 'Mirik Lake Excursion', 'Rock Garden Visit', 'Tea Estate Walk'], bestFor: 'Extended Stay' },
+        { title: 'Darjeeling Ultimate Experience', duration: '5 Nights / 6 Days', img: '/images/darjeeling_toy_train1024x1024_11zon.jpeg', highlights: ['Complete Darjeeling Circuit', 'Mirik & Surroundings', 'Offbeat Excursions', 'Full Heritage Tour'], bestFor: 'Complete Experience' },
+        { title: 'Darjeeling Grand Himalayan', duration: '6 Nights / 7 Days', img: '/images/images-2-1.webp', highlights: ['Darjeeling Full Tour', 'Kalimpong Day Trip', 'Mirik & Pashupati', 'All Major Attractions'], bestFor: 'Ultimate Explorer' }
+      ],
+      bestTime: 'March to May & October to November',
+      idealDuration: '3-5 Days',
+      difficulty: 'Easy to Moderate',
+      startingPoint: 'Siliguri / NJP / Bagdogra'
+    },
+    {
+      slug: 'darjeeling-kalimpong-tour-guide',
+      title: "Darjeeling Kalimpong Tour Guide - Safar Tours & Travels",
+      description: "Explore Darjeeling and Kalimpong together with Safar Tours. Combined hill station packages for an unforgettable experience.",
+      keywords: "Darjeeling Kalimpong tour, hill station packages, tea gardens, flower nurseries",
+      heroHeading: "Darjeeling & Kalimpong",
+      heroDesc: "A friendly guide to traveling between the beautiful hill stations of Kalimpong and Darjeeling. Let us help you plan the perfect trip.",
+      heroBg: "/images/Darjee2.webp",
+      mainHeading: "Canvas of Kalimpong to Darjeeling: A Friendly Guide",
+      introText: "Hey there, traveler! If you're planning to hop between the hill-station siblings Kalimpong and Darjeeling, you're in for a dreamy ride. I'm here to lay it all out for you—like a friend who's already been there, soaked in the mist, sipped the chai, and knows exactly what you'd want to know.",
+      distanceText: "Let's start with the basics: the distance from Darjeeling to Kalimpong is about 50 to 55 kilometers, depending on the route you take. Sounds short, right? But don't be fooled—this is the Himalayas. The roads are winding, the pace is slow, and the views? Oh, absolutely worth every curve. Expect the journey to take about 2.5 to 3.5 hours by car or taxi. And if you're prone to motion sickness, pack a remedy—the zigzags are real.",
+      bannerImg: "/images/darjeeling-kalimpong.webp",
+      tab1Title: "Kalimpong Highlights",
+      tab1Content: "Dello Hills • Science City • Hanuman Tok • Morgan House • Golf Garden • Pine View Nursery • Durbin Dara Hills or Monastery • Lava • Lolegaon • Rishop • Changey Falls • Neora Valley National Park",
+      tab2Title: "Darjeeling Highlights",
+      tab2Content: "Tiger Hill • Ghoom Monastery • Batasia Loop • Japanese Peace Pagoda Temple • Himalayan Mountaineering Institute • Ropeway • Tenzing Rock • Tea Gardens • Rock Garden • Mirik Lake Bokar Monastery • Gopaldara Tea Estate • Pashupati Market (Nepal Border) • Simana View Point • Lepchajagat Pine View Forest",
+      subPackages: [
+        { title: 'Dual Hill Quick Tour', duration: '2 Nights / 3 Days', img: '/images/darjeeling-kalimpong.webp', highlights: ['Darjeeling Local', 'Kalimpong Day Trip'], bestFor: 'Quick Hill Tour' },
+        { title: 'Darjeeling-Kalimpong Package', duration: '3 Nights / 4 Days', img: '/images/images-2-1.webp', highlights: ['Full Darjeeling Tour', 'Kalimpong Highlights', 'Heritage Walks'], bestFor: 'Hill Station Combo' },
+        { title: 'Darjeeling-Kalimpong Extended', duration: '4 Nights / 5 Days', img: '/images/img-6.webp', highlights: ['Both Hill Stations Full Tour', 'Mirik Excursion', 'Lava & Lolegaon Visit'], bestFor: 'Extended Stay' },
+        { title: 'Darjeeling-Kalimpong Discovery', duration: '5 Nights / 6 Days', img: '/images/darjeeling-kalimpong.webp', highlights: ['Complete Both Circuits', 'Heritage Highlights', 'Nature Trails', 'Tea & Flower Tours'], bestFor: 'Comprehensive Tour' },
+        { title: 'Himalayan Twin Cities', duration: '6 Nights / 7 Days', img: '/images/images-2-1.webp', highlights: ['Full Darjeeling & Kalimpong', 'Offbeat Excursions', 'Neora Valley Trails', 'Complete Heritage Tour'], bestFor: 'Ultimate Explorer' },
+        { title: 'Darjeeling-Kalimpong Grand', duration: '7 Nights / 8 Days', img: '/images/darjeeling-kalimpong.webp', highlights: ['Complete Circuit', 'All Major Attractions', 'Offbeat Destinations', 'Cultural Experiences'], bestFor: 'Complete Himalayan Experience' }
+      ],
+      bestTime: 'October to June',
+      idealDuration: '4-6 Days',
+      difficulty: 'Moderate',
+      startingPoint: 'Siliguri / NJP / Bagdogra'
+    },
+    {
+      slug: 'sikkim-darjeeling-tour-guide',
+      title: "Sikkim & Darjeeling Combined Holiday Packages - Safar Tours",
+      description: "The ultimate North East travel experience. Combine the mountain vistas of Sikkim with the timeless charm of Darjeeling.",
+      keywords: "Sikkim Darjeeling tour, Gangtok to Darjeeling, combined holiday packages",
+      heroHeading: "Sikkim & Darjeeling",
+      heroDesc: "Experience the definitive North East mountain track. Combine the majestic heights of Gangtok with the classic tea hills of Darjeeling.",
+      heroBg: "/images/dar-sik.webp",
+      mainHeading: "Sikkim & Darjeeling: The Iconic Himalayan Circuit",
+      introText: "Why choose between them? Combining Sikkim and Darjeeling into a single holiday itinerary gives you the best of both worlds—from high-altitude glacial lakes to historic colonial towns.",
+      distanceText: "The route from Gangtok to Darjeeling covers roughly 100 kilometers. The drive takes about 4 hours, dipping through the lush valleys of the Teesta and Rangit rivers before climbing back up into the hills.",
+      bannerImg: "/images/dar-sik.webp",
+      tab1Title: "Sikkim Inclusions",
+      tab1Content: "Gangtok Local • Tsomgo Lake Day Excursion • Baba Mandir Pass Trip • MG Marg Walks • Rumtek Monastery Heritage Tour • High-Altitude Viewpoints",
+      tab2Title: "Darjeeling Inclusions",
+      tab2Content: "Tiger Hill Sunrise Point • Batasia Loop Toy Train Ride • Ghoom Monastery Heritage • Darjeeling Ropeway • Happy Valley Tea Estate Walks",
+      subPackages: [
+        { title: 'Quick Himalayan Combo', duration: '2 Nights / 3 Days', img: '/images/dar-sik.webp', highlights: ['Gangtok Highlights', 'Darjeeling Local'], bestFor: 'Quick Hill Trip' },
+        { title: 'Sikkim-Darjeeling Express', duration: '3 Nights / 4 Days', img: '/images/dar-sik.webp', highlights: ['Full Gangtok Tour', 'Darjeeling Highlights', 'MG Marg Walks'], bestFor: 'Short Combo' },
+        { title: 'Classic Sikkim & Darjeeling', duration: '4 Nights / 5 Days', img: '/images/dar-sik.webp', highlights: ['Sikkim Highlights', 'Tsomgo Lake', 'Darjeeling Full Tour', 'Toy Train Ride'], bestFor: 'Classic Experience' },
+        { title: 'Classic Sikkim & Darjeeling', duration: '5 Nights / 6 Days', img: '/images/dar-sik.webp', highlights: ['Complete Sikkim Circuit', 'Full Darjeeling Tour', 'Tsomgo Lake Excursion', 'Tea Garden Walks'], bestFor: 'Comprehensive Tour' },
+        { title: 'Grand Himalayan Holiday', duration: '6 Nights / 7 Days', img: '/images/darjeeling_toy_train1024x1024_11zon.jpeg', highlights: ['Sikkim Full Tour', 'North Sikkim Highlights', 'Darjeeling Complete', 'All Major Attractions'], bestFor: 'Grand Experience' },
+        { title: 'Grand Himalayan Holiday', duration: '7 Nights / 8 Days', img: '/images/darjeeling_toy_train1024x1024_11zon.jpeg', highlights: ['Complete Sikkim Circuit', 'North Sikkim Adventure', 'Darjeeling & Mirik', 'All Himalayan Highlights'], bestFor: 'Ultimate Himalayan Tour' }
+      ],
+      bestTime: 'March to May & October to December',
+      idealDuration: '5-7 Days',
+      difficulty: 'Moderate to Strenuous',
+      startingPoint: 'Siliguri / NJP / Bagdogra'
+    },
+    {
+      slug: 'sikkim-kalimpong-tour-guide',
+      title: "Sikkim & Kalimpong Custom Packages - Safar Tours",
+      description: "Discover the spectacular mountains of Sikkim alongside the peaceful nurseries and quiet retreats of Kalimpong.",
+      keywords: "Sikkim Kalimpong packages, Gangtok to Kalimpong car, custom tour itineraries",
+      heroHeading: "Sikkim & Kalimpong",
+      heroDesc: "A beautiful combination of dramatic, high-altitude mountain scenery and quiet, peaceful hillside hideaways.",
+      heroBg: "/images/skk-kalim.webp",
+      mainHeading: "Sikkim & Kalimpong: High Peaks & Quiet Valleys",
+      introText: "This combined holiday track is perfect for travelers who want to experience both the high-altitude adventure paths of Gangtok and the slow-paced, relaxing atmosphere of Kalimpong's historic estates.",
+      distanceText: "Traveling from Gangtok down to Kalimpong spans about 75 kilometers and takes around 3 hours. The road runs along the deep river valley before winding up into Kalimpong's green hills.",
+      bannerImg: "/images/skk-kalim.webp",
+      tab1Title: "Sikkim Circuit",
+      tab1Content: "Tsomgo Lake Excursion • New Baba Mandir • Gangtok Town Viewpoints • MG Marg Heritage Strolls • Sacred Buddhist Monasteries",
+      tab2Title: "Kalimpong Circuit",
+      tab2Content: "Deolo Hill Viewpoint • Morgan House Colonial Estate • Pine View Orchid Nursery • Durpin Dara Monastery Vista • Science City Parks",
+      subPackages: [
+        { title: 'Quick Mountain Escape', duration: '2 Nights / 3 Days', img: '/images/skk-kalim.webp', highlights: ['Gangtok Highlights', 'Kalimpong Day Trip'], bestFor: 'Quick Break' },
+        { title: 'Sikkim & Kalimpong Escape', duration: '3 Nights / 4 Days', img: '/images/skk-kalim.webp', highlights: ['Full Gangtok Tour', 'Kalimpong Highlights', 'MG Marg Walks'], bestFor: 'Short Holiday' },
+        { title: 'Sikkim & Kalimpong Escape', duration: '4 Nights / 5 Days', img: '/images/skk-kalim.webp', highlights: ['Sikkim Highlights', 'Tsomgo Lake', 'Kalimpong Full Tour', 'Heritage Walks'], bestFor: 'Comprehensive Escape' },
+        { title: 'Peaks & Valleys Complete', duration: '5 Nights / 6 Days', img: '/images/Tsomgo-Lake.webp', highlights: ['Complete Sikkim Circuit', 'Full Kalimpong Tour', 'Tsomgo Lake Excursion', 'Cultural Experiences'], bestFor: 'Complete Discovery' },
+        { title: 'Peaks & Valleys Complete', duration: '6 Nights / 7 Days', img: '/images/Tsomgo-Lake.webp', highlights: ['Sikkim Grand Circuit', 'North Sikkim Highlights', 'Kalimpong & Surroundings', 'All Major Attractions'], bestFor: 'Ultimate Explorer' },
+        { title: 'Himalayan Peaks & Valleys', duration: '7 Nights / 8 Days', img: '/images/skk-kalim.webp', highlights: ['Complete Sikkim-Kalimpong Circuit', 'North Sikkim Adventure', 'Offbeat Destinations', 'Cultural Immersion'], bestFor: 'Grand Himalayan Tour' }
+      ],
+      bestTime: 'March to June & September to December',
+      idealDuration: '4-6 Days',
+      difficulty: 'Moderate',
+      startingPoint: 'Siliguri / NJP / Bagdogra'
+    }
+  ];
+
+  return guides.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide }
+  }));
+}
+
+const { guide } = Astro.props;
+
+const seoData = {
+  title: guide.title,
+  description: guide.description,
+  keywords: guide.keywords,
+  canonicalUrl: `https://www.safartours.in/guides/${guide.slug}`
+};
+
+const sharedIncludes = [
+  { text: 'Premium Hotels', icon: 'fa-hotel' },
+  { text: 'Cab Transfers', icon: 'fa-car' },
+  { text: 'Daily Meals', icon: 'fa-utensils' },
+  { text: 'Guided Tours', icon: 'fa-map-marked-alt' }
+];
+---
+
+<Layout {...seoData}>
+  
+  <section class="relative h-[55vh] min-h-[400px] w-full flex items-center justify-center text-center bg-slate-950 text-white">
+    <div class="absolute inset-0 w-full h-full z-10">
+      <img src={guide.heroBg} alt={guide.heroHeading} class="w-full h-full object-cover opacity-40" />
+    </div>
+    <div class="absolute inset-0 w-full h-full bg-gradient-to-b from-black/20 to-slate-950/80 z-20"></div>
+    <div class="relative z-30 max-w-2xl px-4">
+      <div class="w-8 h-[1px] bg-white mx-auto mb-4"></div>
+      <h1 class="font-poppins font-bold text-3xl sm:text-5xl uppercase tracking-tight mb-4">{guide.heroHeading}</h1>
+      <p class="text-xs sm:text-sm text-slate-300 font-medium tracking-wide max-w-lg mx-auto leading-relaxed">{guide.heroDesc}</p>
+    </div>
+  </section>
+
+  <BookingForm />
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      
+      <article class="lg:col-span-7 space-y-8">
+        <div>
+          <span class="text-[10px] font-bold tracking-widest text-slate-400 uppercase block mb-2">Regional Guide</span>
+          <h2 class="text-2xl sm:text-3xl font-bold font-poppins text-slate-900 uppercase tracking-tight">
+            {guide.mainHeading}
+          </h2>
+          <div class="w-12 h-[1px] bg-slate-900 mt-4"></div>
+        </div>
+
+        <p class="text-gray-600 text-sm md:text-base leading-relaxed">{guide.introText}</p>
+        
+        <div class="border-l border-slate-900 pl-5 my-6 space-y-1">
+          <span class="text-[10px] font-bold tracking-wider text-slate-400 uppercase block">Transit Parameters</span>
+          <p class="text-gray-600 text-xs md:text-sm leading-relaxed m-0">{guide.distanceText}</p>
+        </div>
+
+        <div class="aspect-[16/10] overflow-hidden border border-slate-900 bg-slate-100">
+          <img src={guide.bannerImg} class="w-full h-full object-cover" alt="Regional landscape overview" />
+        </div>
+
+        <div class="space-y-4 pt-4">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-slate-900 font-poppins">Sightseeing Breakdown</h3>
+          <div class="border border-slate-900 bg-white">
+            <div class="flex bg-slate-50 border-b border-slate-900 text-[10px] font-bold tracking-widest uppercase">
+              <button id="guide-tab-1" class="flex-1 py-3.5 text-center bg-white text-slate-900 focus:outline-none">{guide.tab1Title}</button>
+              <button id="guide-tab-2" class="flex-1 py-3.5 text-center text-slate-400 hover:text-slate-800 border-l border-slate-900 focus:outline-none">{guide.tab2Title}</button>
+            </div>
+            <div class="p-6 text-xs md:text-sm leading-relaxed text-gray-500 font-medium">
+              <div id="content-tab-1" class="block">{guide.tab1Content}</div>
+              <div id="content-tab-2" class="hidden">{guide.tab2Content}</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="lg:col-span-5 space-y-8 lg:sticky lg:top-28">
+        
+        <div class="border border-slate-900 p-5 bg-slate-50 space-y-4">
+          <span class="text-[10px] font-bold tracking-widest text-slate-400 uppercase block border-b border-slate-200 pb-2">Track Specifications</span>
+          
+          <div class="grid grid-cols-2 gap-x-4 gap-y-4 text-xs">
+            <div>
+              <span class="text-gray-400 block font-medium">Best Window</span>
+              <span class="font-bold text-slate-900 block mt-0.5">{guide.bestTime}</span>
+            </div>
+            <div>
+              <span class="text-gray-400 block font-medium">Ideal Scope</span>
+              <span class="font-bold text-slate-900 block mt-0.5">{guide.idealDuration}</span>
+            </div>
+            <div>
+              <span class="text-gray-400 block font-medium">Terrain Grade</span>
+              <span class="font-bold text-slate-900 block mt-0.5">{guide.difficulty}</span>
+            </div>
+            <div>
+              <span class="text-gray-400 block font-medium">Base Terminal</span>
+              <span class="font-bold text-slate-900 block mt-0.5">{guide.startingPoint}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-900 pb-2">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-slate-900 font-poppins">Curated Plan Frameworks</h3>
+            <span class="text-[9px] font-bold bg-slate-900 text-white px-2 py-0.5 uppercase tracking-wider hidden lg:inline-block">Scroll Content &darr;</span>
+          </div>
+          
+          <div class="space-y-6 max-h-[60vh] lg:max-h-[68vh] overflow-y-auto pr-3 pl-1 pb-4 border-l-2 border-slate-900 bg-gradient-to-r from-slate-100/60 to-transparent custom-scroll-area">
+            {guide.subPackages.map((sub) => (
+              <div class="bg-white border border-slate-900 rounded-none flex flex-col shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] group transition-transform duration-150 hover:translate-x-0.5">
+                <div class="aspect-[21/9] bg-slate-100 overflow-hidden relative border-b border-slate-900">
+                  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src={sub.img} alt={sub.title} class="w-full h-full object-cover lazy-load-image opacity-0 transition-opacity duration-300" />
+                  <span class="absolute bottom-3 left-3 bg-slate-900 text-white text-[9px] font-bold tracking-widest font-poppins px-2 py-0.5 uppercase">{sub.duration}</span>
+                  <span class="absolute top-3 right-3 bg-white text-slate-900 text-[9px] font-bold px-2 py-0.5 border border-slate-900 uppercase tracking-wider">{sub.bestFor}</span>
+                </div>
+                
+                <div class="p-5 space-y-4">
+                  <h4 class="text-slate-900 font-bold font-poppins text-base leading-tight tracking-tight">{sub.title}</h4>
+                  
+                  <ul class="space-y-1.5 text-xs text-gray-500 border-t border-slate-100 pt-3">
+                    {sub.highlights.map((highlight) => (
+                      <li class="flex items-center gap-2">
+                        <span class="w-1 h-1 bg-slate-900 rounded-full flex-shrink-0"></span>
+                        <span class="truncate text-slate-700 font-medium">{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  
+                  <div class="grid grid-cols-2 gap-2 text-[10px] text-slate-400 font-bold border-t border-slate-100 pt-3 uppercase tracking-wider">
+                    {sharedIncludes.slice(0, 2).map(item => (
+                      <div class="flex items-center gap-1.5">
+                        <i class={`fas ${item.icon} text-slate-400`}></i>
+                        <span>{item.text}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <button 
+  class="open-tour-modal-btn w-full bg-slate-900 hover:bg-slate-800 text-white text-[10px] font-bold font-poppins py-3.5 uppercase tracking-widest rounded-none transition focus:outline-none" 
+  data-package-title={sub.title} 
+  data-slug-context={guide.slug}
+  data-package-duration={sub.duration}
+>
+  Customize Plan
+</button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <GlobalPopup />
+</Layout>
+
+<script>
+  const t1 = document.getElementById('guide-tab-1');
+  const t2 = document.getElementById('guide-tab-2');
+  const c1 = document.getElementById('content-tab-1');
+  const c2 = document.getElementById('content-tab-2');
+
+  const setTab = (showFirst: boolean) => {
+    if (showFirst && t1 && t2 && c1 && c2) {
+      t1.classList.add('bg-white', 'text-slate-900');
+      t1.classList.remove('text-slate-500', 'hover:text-slate-800');
+      t2.classList.remove('bg-white', 'text-slate-900');
+      t2.classList.add('text-slate-500', 'hover:text-slate-800');
+      c1.classList.replace('hidden', 'block');
+      c2.classList.replace('block', 'hidden');
+    } else if (t1 && t2 && c1 && c2) {
+      t2.classList.add('bg-white', 'text-slate-900');
+      t2.classList.remove('text-slate-500', 'hover:text-slate-800');
+      t1.classList.remove('bg-white', 'text-slate-900');
+      t1.classList.add('text-slate-500', 'hover:text-slate-800');
+      c2.classList.replace('hidden', 'block');
+      c1.classList.replace('block', 'hidden');
+    }
+  };
+
+  t1?.addEventListener('click', () => setTab(true));
+  t2?.addEventListener('click', () => setTab(false));
+
+  const lazyImages = document.querySelectorAll('.lazy-load-image');
+  const imageObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const img = entry.target as HTMLImageElement;
+        if (img.dataset.src) img.src = img.dataset.src;
+        img.classList.remove('opacity-0');
+        imageObserver.unobserve(img);
+      }
+    });
+  });
+
+  lazyImages.forEach(img => imageObserver.observe(img));
+</script>
+
+<style>
+  .lazy-load-image {
+    transition: opacity 0.3s ease-in-out;
+  }
+  
+  /* Modern premium scrollbar layout overrides */
+  .custom-scroll-area::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scroll-area::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scroll-area::-webkit-scrollbar-thumb {
+    background: #0f172a;
+    border-radius: 0px;
+  }
+</style>

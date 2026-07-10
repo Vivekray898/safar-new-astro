@@ -1,0 +1,115 @@
+---
+---
+<section id="custom-about-section" class="bg-gradient-to-b from-white to-gray-50/50 py-20 md:py-28 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      
+      <!-- Left Column: Visual Brand Block & Stats Grid (Spans 5 Columns) -->
+      <div id="about-left-panel" class="lg:col-span-5 space-y-8 opacity-0 -translate-x-12 transition-all duration-1000 ease-out">
+        <div class="relative">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 block mb-3">Who We Are</span>
+          <h2 class="text-3xl md:text-5xl font-extrabold font-poppins text-gray-900 tracking-tight leading-tight">
+            Your Gateway To The Himalayas
+          </h2>
+          <div class="absolute -left-4 top-0 w-1 h-24 bg-gradient-to-b from-emerald-500 to-teal-600 rounded-full hidden lg:block"></div>
+        </div>
+
+        <!-- Trust Features Grid -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="p-5 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition duration-300">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 mb-3 text-lg">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h4 class="font-poppins font-bold text-gray-900 text-sm mb-1">Safety First</h4>
+            <p class="text-xs text-gray-400">Experienced drivers committed to secure journeys.</p>
+          </div>
+
+          <div class="p-5 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition duration-300">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600 mb-3 text-lg">
+              <i class="fas fa-car-side"></i>
+            </div>
+            <h4 class="font-poppins font-bold text-gray-900 text-sm mb-1">Premium Fleet</h4>
+            <p class="text-xs text-gray-400">Diverse, luxurious, & immaculately maintained cars.</p>
+          </div>
+        </div>
+
+        <!-- Dynamic Micro-Badge -->
+        <div class="p-4 bg-emerald-950 text-emerald-100 rounded-2xl flex items-center gap-4 shadow-xl shadow-emerald-950/10">
+          <div class="w-12 h-12 rounded-xl bg-emerald-800 flex items-center justify-center text-xl flex-shrink-0">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div>
+            <p class="text-xs text-emerald-400 font-semibold tracking-wider uppercase">Our Core Belief</p>
+            <p class="text-sm font-medium text-white">Your time is our most valuable asset.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Context Cards Layout (Spans 7 Columns) -->
+      <div id="about-right-panel" class="lg:col-span-7 space-y-6 opacity-0 translate-x-12 transition-all duration-1000 ease-out">
+        
+        <!-- Segment Card 1 -->
+        <div class="bg-white border border-gray-100 p-6 md:p-8 rounded-2xl shadow-sm hover:border-emerald-500/20 transition-all duration-300">
+          <p class="text-gray-600 text-base md:text-lg leading-relaxed">
+            At <a href="https://safartour.in/" class="text-emerald-600 font-bold hover:underline transition-colors">Safar Tours & Travels</a>, your needs come first. The car rental market in Siliguri has often been limited due to a lack of premium options, which is exactly why we redesigned our system.
+          </p>
+        </div>
+
+        <!-- Segment Card 2 -->
+        <div class="bg-white border border-gray-100 p-6 md:p-8 rounded-2xl shadow-sm hover:border-emerald-500/20 transition-all duration-300 flex flex-col md:flex-row gap-4 items-start">
+          <div class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0 text-sm mt-1">
+            <i class="fas fa-plane-arrival"></i>
+          </div>
+          <div>
+            <h3 class="font-poppins font-bold text-gray-900 text-base mb-2">Seamless Transit Gateways</h3>
+            <p class="text-gray-500 text-sm md:text-base leading-relaxed">
+              Our services commence the absolute moment you step foot in <strong>Bagdogra Airport (IXB)</strong> or arrive at <strong>NJP Railway Station</strong>, ensuring a smooth, uninterrupted connection straight to Gangtok, Darjeeling, or your remote mountain stay.
+            </p>
+          </div>
+        </div>
+
+        <!-- Segment Card 3 -->
+        <div class="bg-white border border-gray-100 p-6 md:p-8 rounded-2xl shadow-sm hover:border-emerald-500/20 transition-all duration-300 flex flex-col md:flex-row gap-4 items-start">
+          <div class="w-8 h-8 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center flex-shrink-0 text-sm mt-1">
+            <i class="fas fa-map-marked-alt"></i>
+          </div>
+          <div>
+            <h3 class="font-poppins font-bold text-gray-900 text-base mb-2">Comprehensive Regional Coverage</h3>
+            <p class="text-gray-500 text-sm md:text-base leading-relaxed">
+              We provide precise, localized pick-up and drop-off assistance throughout Siliguri. Our operational footprint spans safely across signature tracks inside <span class="font-semibold text-gray-800">Darjeeling, Sikkim, Kalimpong, the Dooars forests, and international entries into Bhutan</span>.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  const aboutSection = document.getElementById('custom-about-section');
+  if (aboutSection) {
+    const leftPanel = document.getElementById('about-left-panel');
+    const rightPanel = document.getElementById('about-right-panel');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (leftPanel && rightPanel) {
+            leftPanel.classList.remove('opacity-0', '-translate-x-12');
+            leftPanel.classList.add('opacity-100', 'translate-x-0');
+            
+            // Subtle stagger effect for the text column
+            setTimeout(() => {
+              rightPanel.classList.remove('opacity-0', 'translate-x-12');
+              rightPanel.classList.add('opacity-100', 'translate-x-0');
+            }, 150);
+          }
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    observer.observe(aboutSection);
+  }
+</script>

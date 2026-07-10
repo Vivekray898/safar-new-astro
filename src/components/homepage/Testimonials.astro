@@ -1,0 +1,206 @@
+---
+const testimonials = [
+  { 
+    name: 'Rakshandh Gehlot', 
+    tag: 'Sikkim Traveler', 
+    image: '/images/clients/unnamed-6.png.webp', 
+    fallback: 'RG', 
+    text: "It’s a nice agency and the owner is really very good. This will make your travelling experience memorable. Will recommend to my friends and family. Thank you!" 
+  },
+  { 
+    name: 'Anaya Sarkar', 
+    tag: 'Darjeeling Explorer', 
+    image: '/images/clients/unnamed-4.png.webp', 
+    fallback: 'AS', 
+    text: "Safar Tours made my Darjeeling trip unforgettable! Their personalized itinerary for my solo adventure was perfect, hitting all the highlights and hidden gems. From the breath-taking sunrise over Kanchenjunga to the peaceful monasteries, everything was flawlessly arranged. Highly recommend!" 
+  },
+  { 
+    name: 'Prajyolita Maharana', 
+    tag: 'Himalayan Tour', 
+    image: '/images/clients/unnamed-1.png.webp', 
+    fallback: 'PM', 
+    text: "Thank you for an amazing experience! 🎉🤓 Everything was well-organized, and we truly enjoyed a lot. Definitely recommending your services for a memorable trip! 🚇" 
+  },
+  { 
+    name: 'Vaibhav Kevadiya', 
+    tag: 'Sikkim Group Trip', 
+    image: '/images/clients/unnamed-5.png.webp', 
+    fallback: 'VK', 
+    text: "Fantastic Sikkim Trip with Safar Tours & Travels! The itinerary was perfect, covering all the must-see spots, and the accommodations were comfortable. Special thanks to our driver for his friendly and professional attitude – he truly made the journey enjoyable." 
+  }
+];
+---
+
+<section id="reviews-section" class="py-20 md:py-28 bg-gradient-to-b from-gray-50 to-white overflow-hidden">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Header Section -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 block mb-2">Guest Diaries</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold font-poppins text-gray-900 tracking-tight">
+          What Our Clients Say
+        </h2>
+      </div>
+      <p class="text-gray-500 max-w-sm text-sm md:text-base">
+        Real experiences shared by travelers who explored the pristine beauty of the Himalayas with us.
+      </p>
+    </div>
+
+    <!-- Main Dynamic Bento-Grid Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      
+      <!-- Left Column: Big Active Quote Display Box (Spans 7 Cols) -->
+      <div class="lg:col-span-7 bg-slate-900 text-white p-8 md:p-12 rounded-3xl relative shadow-2xl shadow-slate-900/10 flex flex-col justify-between overflow-hidden min-h-[380px] lg:min-h-[440px]">
+        
+        <!-- Decorative Ambient Light Blur and Quote Background Icon -->
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-8 right-8 text-slate-800 pointer-events-none">
+          <i class="fas fa-quote-right text-7xl opacity-40"></i>
+        </div>
+
+        <!-- Dynamic Quotes Container -->
+        <div class="relative z-10 flex-grow flex items-center">
+          {testimonials.map((t, i) => (
+            <div 
+              class={`testimonial-quote-text transition-all duration-500 ease-out ${i === 0 ? 'block opacity-100 translate-y-0' : 'hidden opacity-0 translate-y-4'}`}
+              data-quote-id={i}
+            >
+              <p class="text-lg md:text-2xl font-medium font-inter leading-relaxed text-slate-100 italic">
+                "{t.text}"
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <!-- Progress Indicator Sync Timeline -->
+        <div class="mt-8 pt-6 border-t border-slate-800 flex items-center gap-2">
+          {testimonials.map((_, i) => (
+            <div 
+              class={`testimonial-dot h-1.5 rounded-full bg-slate-700 transition-all duration-300 ${i === 0 ? 'w-8 bg-emerald-500' : 'w-2'}`}
+              data-dot-id={i}
+            ></div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Profile Selector Grid (Spans 5 Cols) -->
+      <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+        {testimonials.map((t, i) => (
+          <div 
+            class={`testimonial-card flex items-center gap-4 p-4 bg-white border rounded-2xl cursor-pointer transition-all duration-300 shadow-sm hover:shadow-md group select-none ${i === 0 ? 'border-emerald-500 bg-emerald-50/40 shadow-emerald-500/5 ring-1 ring-emerald-500/30' : 'border-gray-100 hover:border-gray-300'}`} 
+            data-index={i}
+            role="button"
+            tabindex="0"
+            aria-label={`Switch view to ${t.name}'s testimonial`}
+          >
+            <!-- Avatar frame with live interaction scaling -->
+            <div class="w-14 h-14 md:w-16 md:h-16 rounded-xl overflow-hidden shadow-inner flex-shrink-0 bg-gray-100 relative">
+              <img 
+                src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                data-src={t.image} 
+                alt={t.name} 
+                class="w-full h-full object-cover lazy-load-image transition-transform duration-500 group-hover:scale-105" 
+              />
+            </div>
+
+            <!-- Content segment -->
+            <div class="flex-grow min-w-0">
+              <h3 class="text-base font-bold font-poppins text-gray-900 group-hover:text-emerald-700 transition-colors truncate">
+                {t.name}
+              </h3>
+              <p class="text-xs font-medium text-gray-400 mt-0.5 uppercase tracking-wider">
+                Traveler
+              </p>
+              <!-- Location Tag -->
+              <span class={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full mt-2 transition-colors ${i === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-600 group-hover:bg-gray-200'}`}>
+                {t.tag}
+              </span>
+            </div>
+
+            <!-- Accent icon pointer -->
+            <div class={`w-8 h-8 rounded-full items-center justify-center text-sm transition-all duration-300 hidden sm:flex ${i === 0 ? 'bg-emerald-500 text-white scale-100' : 'bg-gray-50 text-gray-400 opacity-0 group-hover:opacity-100 group-hover:bg-gray-100'}`}>
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  const cards = document.querySelectorAll('.testimonial-card');
+  const quotes = document.querySelectorAll('.testimonial-quote-text');
+  const dots = document.querySelectorAll('.testimonial-dot');
+  let current = 0;
+  let autoplayTimer: any;
+
+  const updateTestimonial = (targetIndex: number) => {
+    // 1. Reset old active items
+    cards[current].classList.remove('border-emerald-500', 'bg-emerald-50/40', 'shadow-emerald-500/5', 'ring-1', 'ring-emerald-500/30');
+    cards[current].classList.add('border-gray-100');
+    cards[current].querySelector('.inline-block')?.classList.replace('bg-emerald-100', 'bg-gray-100');
+    cards[current].querySelector('.inline-block')?.classList.replace('text-emerald-800', 'text-gray-600');
+    cards[current].querySelector('.sm\\:flex')?.classList.replace('bg-emerald-500', 'bg-gray-50');
+    cards[current].querySelector('.sm\\:flex')?.classList.replace('text-white', 'text-gray-400');
+    cards[current].querySelector('.sm\\:flex')?.classList.add('opacity-0');
+
+    quotes[current].classList.replace('block', 'hidden');
+    quotes[current].classList.remove('opacity-100', 'translate-y-0');
+    quotes[current].classList.add('opacity-0', 'translate-y-4');
+
+    dots[current].classList.remove('w-8', 'bg-emerald-500');
+    dots[current].classList.add('w-2');
+
+    // 2. Set new active items
+    current = targetIndex;
+
+    cards[current].classList.remove('border-gray-100');
+    cards[current].classList.add('border-emerald-500', 'bg-emerald-50/40', 'shadow-emerald-500/5', 'ring-1', 'ring-emerald-500/30');
+    cards[current].querySelector('.inline-block')?.classList.replace('bg-gray-100', 'bg-emerald-100');
+    cards[current].querySelector('.inline-block')?.classList.replace('text-gray-600', 'text-emerald-800');
+    cards[current].querySelector('.sm\\:flex')?.classList.replace('bg-gray-50', 'bg-emerald-500');
+    cards[current].querySelector('.sm\\:flex')?.classList.replace('text-gray-400', 'text-white');
+    cards[current].querySelector('.sm\\:flex')?.classList.remove('opacity-0');
+
+    quotes[current].classList.replace('hidden', 'block');
+    // Microtask timeout to trigger standard CSS transition animations smoothly
+    setTimeout(() => {
+      quotes[current].classList.remove('opacity-0', 'translate-y-4');
+      quotes[current].classList.add('opacity-100', 'translate-y-0');
+    }, 20);
+
+    dots[current].classList.remove('w-2');
+    dots[current].classList.add('w-8', 'bg-emerald-500');
+  };
+
+  const startAutoplay = () => {
+    clearInterval(autoplayTimer);
+    autoplayTimer = setInterval(() => {
+      let nextIndex = (current + 1) % cards.length;
+      updateTestimonial(nextIndex);
+    }, 7000);
+  };
+
+  cards.forEach((card, idx) => {
+    // Click selection execution
+    card.addEventListener('click', () => {
+      updateTestimonial(idx);
+      startAutoplay(); // Reset autoplay timer window upon deliberate user interaction
+    });
+
+    // Keyboard selection execution
+    card.addEventListener('keydown', (e: any) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        updateTestimonial(idx);
+        startAutoplay();
+      }
+    });
+  });
+
+  // Init autoplay sequence
+  startAutoplay();
+</script>

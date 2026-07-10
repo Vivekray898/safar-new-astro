@@ -1,0 +1,53 @@
+---
+const places = [
+  {
+    name: "Darjeeling",
+    desc: "Known as the \"Queen of the Hills,\" Darjeeling is a captivating hill station in West Bengal. It is famous worldwide for its exquisite tea plantations, which produce the highly sought-after Darjeeling tea. A major highlight is the UNESCO World Heritage Darjeeling Himalayan Railway, or Toy Train, a charming narrow-gauge railway that winds through the hills, offering spectacular views at the Batasia Loop. Visitors can also experience a breathtaking sunrise over Mount Kanchenjunga from Tiger Hill and explore serene monasteries, vibrant local markets, and the fascinating Himalayan Mountaineering Institute."
+  },
+  {
+    name: "Sikkim",
+    desc: "A hidden gem of the Himalayas, Sikkim is a haven for those seeking peace and adventure. This state is known for its majestic mountain scenery, high-altitude lakes, and peaceful Buddhist monasteries. The capital city, Gangtok, offers a blend of modern city life and traditional culture. Popular attractions include the serene Tsomgo Lake, the sacred Rumtek Monastery, and the stunning Yumthang Valley (often called the Valley of Flowers). For the truly adventurous, treks to the magnificent Gurudongmar Lake and the Goechala trail offer unparalleled Himalayan vistas."
+  },
+  {
+    name: "Kalimpong",
+    desc: "A tranquil hill station with a rich history and a laid-back charm, Kalimpong is famous for its beautiful flower nurseries, which are a treat for the eyes. The town's colonial-era architecture, including landmarks like Dr. Graham's Homes, tells a story of its past. Its peaceful atmosphere makes it a perfect retreat, and it's an ideal place for those who want to relax and soak in the natural beauty away from the bustling crowds. For adventure enthusiasts, there are opportunities for paragliding and river rafting on the Teesta River."
+  },
+  {
+    name: "Dooars",
+    desc: "Located at the foothills of the Eastern Himalayas, the Dooars region is a paradise for nature and wildlife lovers. It's the gateway to North East India, characterized by its lush tea gardens, dense forests, and vibrant wildlife. The region is home to several wildlife sanctuaries, including Gorumara National Park and Jaldapara National Park, where you can spot Indian rhinoceros, elephants, and other fascinating animals in their natural habitat. A jeep or elephant safari here is an experience you won't forget."
+  },
+  {
+    name: "Meghalaya",
+    desc: "Known as the \"Abode of the Clouds,\" Meghalaya is a state of breathtaking waterfalls, mysterious caves, and living root bridges. The capital city, Shillong, is often called the \"Scotland of the East\" for its rolling hills and picturesque lakes. Nearby, Cherrapunji, one of the wettest places on earth, is home to the stunning Nohkalikai Falls and the unique Double Decker Living Root Bridge, a marvel of bio-engineering. Exploring the limestone caves like Mawsmai Cave and trekking through its pristine forests are highlights of any visit."
+  },
+  {
+    name: "Arunachal Pradesh",
+    desc: "This is the \"Land of the Dawn-Lit Mountains,\" a state of majestic snow-capped peaks and serene valleys. A must-visit destination is Tawang, home to the massive Tawang Monastery, the second-largest Buddhist monastery in the world. The journey to Tawang is an adventure in itself, crossing the high-altitude Sela Pass and visiting the poignant Jaswant Garh War Memorial. The state's rich tribal culture and pristine natural beauty make it an ideal destination for those looking for a truly off-the-beaten-path experience."
+  }
+];
+---
+
+<section class="py-16 md:py-24 bg-gray-50 border-t border-b border-gray-100">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-16">
+      <h6 class="text-emerald-600 font-poppins font-semibold text-sm uppercase tracking-widest mb-2">Discover the Magic</h6>
+      <h2 class="text-3xl md:text-4xl font-bold font-poppins text-gray-800 mt-2">Places to Visit in North East India</h2>
+      <p class="text-gray-500 max-w-2xl mx-auto mt-4 text-base md:text-lg">The North East of India is a land of stunning natural beauty, rich culture, and serene landscapes. Our curated tours take you to the most beautiful destinations.</p>
+    </div>
+
+    <div class="content">
+      <ul class="list-none p-0 m-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {places.map((place) => (
+          <li class="flex flex-col bg-white border border-gray-100 rounded-xl p-6 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <div class="flex items-start mb-4">
+              <div class="w-2 h-10 rounded-full bg-gradient-to-b from-red-600 to-amber-500 mr-4 flex-shrink-0"></div>
+              <h3 class="text-xl font-bold font-poppins text-gray-900 pt-1">{place.name}</h3>
+            </div>
+            <p class="text-gray-600 text-sm leading-relaxed flex-grow" set:html={place.desc.replace(/vibrant/g, '<span class="font-bold">vibrant</span>')} />
+          </li>
+        ))}
+      </ul>
+      <p class="text-gray-700 font-poppins font-medium text-lg mt-12 text-center">Let us help you explore these incredible places and create memories that will last a lifetime.</p>
+    </div>
+  </div>
+</section>
